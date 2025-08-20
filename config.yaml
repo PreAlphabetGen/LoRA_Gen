@@ -1,0 +1,62 @@
+anchors:
+  patterns:
+  - "\bagents?\b"
+  - "\bmotives?\b"
+  - "\btiming\b"
+  - "\bkairos\b"
+chunk:
+  max_words: 1500
+  min_words: 300
+  overlap_words: 80
+  target_words: 1200
+language: en
+providers:
+  anthropic:
+    model: claude-opus-4-1-20250805
+    rpm: 45
+    timeout_s: 60
+  deepseek:
+    model: deepseek-chat
+    rpm: 60
+    timeout_s: 60
+  gemini:
+    json_mode: response_schema
+    model: gemini-1.5-pro
+    rpm: 45
+    timeout_s: 60
+  grok:
+    model: grok-4-latest
+    rpm: 60
+    timeout_s: 60
+  openai:
+    model: gpt-5-mini
+    rpm: 60
+    timeout_s: 60
+roles:
+  critic:
+    provider: openai
+    temperature: 0.2
+    top_p: 0.9
+  questioner:
+    provider: grok
+    temperature: 0.9
+    top_p: 0.95
+  redteam:
+    provider: grok
+    temperature: 0.7
+    top_p: 0.95
+  rewriter:
+    provider: Deepseek
+    temperature: 0.2
+    top_p: 0.9
+  writer:
+    provider: anthropic
+    temperature: 0.3
+    top_p: 0.9
+runtime:
+  backoff_base_s: 2
+  backoff_jitter: true
+  dry_run: false
+  fail_fast: false
+  max_concurrency_per_provider: 8
+  max_retries: 5

@@ -1,0 +1,107 @@
+/* General App Styles */
+.app-title {
+    text-align: center;
+    text-style: bold;
+    color: $accent;
+    padding: 1 0;
+}
+
+.footer-info {
+    text-align: center;
+    color: $text-muted;
+    padding: 1 0;
+}
+
+/* Header and Footer */
+#custom-header-container {
+    dock: top;
+    height: 5;
+    background: $surface-darken-1;
+    color: $text;
+}
+
+#header-info {
+    layout: horizontal;
+    align: center middle;
+    padding: 0 2;
+}
+
+#header-info Static {
+    width: 1fr;
+    text-align: center;
+}
+
+/* Panel and Widget Styling */
+.panel-title {
+    text-align: center;
+    text-style: bold;
+    color: $primary;
+    padding: 1 0;
+    border-bottom: thick $primary;
+    margin-bottom: 1;
+}
+
+.test-button {
+    width: 100%;
+    margin-top: 1;
+    margin-bottom: 2;
+}
+
+.save-button {
+    width: 100%;
+    margin-top: 2;
+    margin-bottom: 1;
+}
+
+/* --- Chunker Panel Fixes and Styles --- */
+
+/* This is the new rule that fixes the invisible input field */
+#chunk_creation_controls {
+    height: 3;
+    padding: 0 1;
+    margin-bottom: 1;
+    /* CORRECTED: The align property needs both horizontal and vertical values */
+    align: left middle; 
+}
+
+#chunk_creation_controls Static {
+    width: auto; /* Let the label take its natural width */
+    margin-right: 2;
+}
+
+#min_questions_input {
+    width: 1fr; /* Let the input field take the rest of the space */
+}
+
+#chunker-buttons {
+    dock: bottom;
+    layout: horizontal;
+    height: 5;
+    padding: 1 2;
+}
+
+#chunker-buttons Button {
+    width: 1fr;
+    margin: 0 1;
+}
+
+.chunks-table {
+    height: 10;
+}
+
+/* --- Logs & Commands Panel Styles --- */
+#command_buttons {
+    height: 5;
+    padding: 1;
+    align: center middle;
+}
+
+#command_buttons Button {
+    width: 1fr;
+    margin: 0 1;
+}
+
+#log_display {
+    border: round $primary;
+    height: 1fr; /* Take up remaining space */
+}

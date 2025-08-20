@@ -1,0 +1,3 @@
+[console_scripts]
+lora-gen = cli.main:main
+
